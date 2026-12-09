@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วงล้อจับรางวัล – มิกซ์คอน</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFD400; --amber:#FFB000; --orange:#FF7A00; --ink:#1a1a1a; --cream:#FFF6C9;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh; font-family:'Prompt',system-ui,sans-serif; color:var(--ink);
+  background:
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 22px,transparent 22px 44px),
+    radial-gradient(circle at 50% 30%,#FFE75A 0%,var(--yellow) 45%,var(--amber) 100%);
+  display:flex;flex-direction:column;align-items:center;padding:18px 16px 28px;
+}
+header{text-align:center;margin-bottom:8px}
+.brand{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:800;
+  font-size:clamp(28px,4vw,52px);padding:2px 26px;border-radius:14px;letter-spacing:1px;
+  box-shadow:0 6px 0 var(--orange)}
+.brand span{color:#fff}
+header p{font-weight:700;margin-top:12px;font-size:clamp(16px,2vw,24px)}
+main{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:center;width:100%;max-width:1200px;margin-top:6px}
+.wheel-wrap{position:relative;width:min(88vw,620px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:3;
+  width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;
+  border-top:56px solid var(--ink);filter:drop-shadow(0 4px 0 var(--orange))}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:21%;aspect-ratio:1;border-radius:50%;border:none;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#444,var(--ink));color:var(--yellow);
+  font:800 clamp(16px,2.6vw,26px)/1.1 'Prompt',sans-serif;box-shadow:0 0 0 6px var(--yellow),0 0 0 11px var(--ink),0 8px 16px rgba(0,0,0,.4);
+  transition:transform .15s}
+.hub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.07)}
+.hub:disabled{opacity:.7;cursor:wait}
+aside{width:min(92vw,360px)}
+.panel{background:rgba(255,255,255,.55);border:3px solid var(--ink);border-radius:20px;padding:16px;backdrop-filter:blur(3px)}
+.panel h2{font-size:22px;margin-bottom:10px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;margin-bottom:10px;transition:.3s}
+.card .ic{font-size:34px;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none}
+.card .nm{font-weight:700;line-height:1.2}
+.card .left{margin-left:auto;text-align:right;font-weight:800;font-size:24px;line-height:1}
+.card .left small{display:block;font-size:12px;font-weight:500;opacity:.7}
+.card.out{opacity:.45;filter:grayscale(1);border-style:dashed}
+.card.out .nm{text-decoration:line-through}
+.bar{height:6px;background:#eee;border-radius:4px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);transition:width .5s}
+#log{list-style:none;max-height:120px;overflow:auto;font-size:14px;padding:0}
+#log li{padding:3px 0;border-bottom:1px dashed rgba(0,0,0,.25)}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools button{flex:1;font:600 14px 'Prompt',sans-serif;padding:8px;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer}
+.tools button:hover{background:var(--ink);color:var(--yellow)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:10}
+#modal.show{display:grid}
+.box{background:var(--yellow);border:6px solid var(--ink);border-radius:28px;padding:34px 48px;text-align:center;
+  box-shadow:0 10px 0 var(--orange);animation:pop .5s cubic-bezier(.2,1.6,.4,1);max-width:92vw}
+.box .em{font-size:96px}
+.box h3{font-size:22px}
+.box h1{font-size:clamp(32px,6vw,60px);margin:6px 0 18px;line-height:1.1}
+.box button{font:800 22px 'Prompt',sans-serif;background:var(--ink);color:var(--yellow);border:none;padding:10px 34px;border-radius:14px;cursor:pointer}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">มิกซ์<span>คอน</span></div>
+  <p>🎡 วงล้อจับรางวัล · หมุนเลย!</p>
+</header>
+
+<main>
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="1240" height="1240"></canvas>
+    <button class="hub" id="spin">หมุน<br>เลย!</button>
+  </div>
+  <aside>
+    <div class="panel">
+      <h2>🎁 ของรางวัลคงเหลือ</h2>
+      <div id="stock"></div>
+      <h2 style="font-size:17px;margin-top:6px">ผู้โชคดีล่าสุด</h2>
+      <ul id="log"></ul>
+      <div class="tools"><button id="reset">รีเซ็ตของรางวัล</button><button id="sound">🔊 เสียง</button></div>
+    </div>
+  </aside>
+</main>
+
+<div id="modal"><div class="box">
+  <div class="em" id="mEm"></div><h3>ยินดีด้วย! คุณได้รับ</h3>
+  <h1 id="mName"></h1><button id="mOk">รับรางวัล</button>
+</div></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ===== ตั้งค่าของรางวัล (stock: null = ไม่จำกัด, slices = จำนวนช่องบนวงล้อ) ===== */
+const PRIZES = [
+  {id:'car',    name:'โมเดลรถมิกซ์', emoji:'🚚', stock:15,   slices:4, c1:'#1a1a1a', c2:'#3a3a3a', txt:'#FFD400', ic:'#1a1a1a'},
+  {id:'grip',   name:'กริ๊บต็อค',     emoji:'📱', stock:null, slices:4, c1:'#FFD400', c2:'#FFE45C', txt:'#1a1a1a', ic:'#FFD400'},
+  {id:'magnet', name:'Magnet รถมิกซ์', emoji:'🧲', stock:null, slices:4, c1:'#FF8A00', c2:'#FFA733', txt:'#1a1a1a', ic:'#FF8A00'},
+];
+const KEY='mixcon-wheel-v1';
+let left = JSON.parse(localStorage.getItem(KEY)||'null') || Object.fromEntries(PRIZES.map(p=>[p.id,p.stock]));
+let history = [];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(left));
+const avail=p=>left[p.id]===null||left[p.id]>0;
+
+/* สร้างช่องวงล้อ: สลับประเภทให้กระจายสวยงาม ตัดอันที่หมดออก */
+function buildSlices(){
+  const act=PRIZES.filter(avail), max=Math.max(...act.map(p=>p.slices)), out=[];
+  for(let r=0;r<max;r++) act.forEach(p=>{ if(r<p.slices) out.push({p,shade:r%2}); });
+  return out;
+}
+let slices=buildSlices(), rot=0, spinning=false;
+
+const cv=document.getElementById('wheel'), ctx=cv.getContext('2d');
+function draw(){
+  const S=cv.width, R=S/2, n=slices.length, a=2*Math.PI/n;
+  ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
+  // ขอบวงล้อ + หลอดไฟ
+  ctx.beginPath(); ctx.arc(0,0,R-4,0,7); ctx.fillStyle='#1a1a1a'; ctx.fill();
+  const bulbs=24; for(let i=0;i<bulbs;i++){const t=i/bulbs*2*Math.PI;
+    ctx.beginPath(); ctx.arc(Math.cos(t)*(R-28),Math.sin(t)*(R-28),9,0,7);
+    ctx.fillStyle=i%2?'#FFD400':'#fff'; ctx.fill();}
+  ctx.rotate(rot*Math.PI/180 - Math.PI/2);
+  const Rw=R-54;
+  slices.forEach((s,i)=>{
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,Rw,i*a,(i+1)*a); ctx.closePath();
+    ctx.fillStyle=s.shade?s.p.c2:s.p.c1; ctx.fill();
+    ctx.lineWidth=4; ctx.strokeStyle='#1a1a1a'; ctx.stroke();
+    ctx.save(); ctx.rotate((i+.5)*a); ctx.textAlign='right'; ctx.textBaseline='middle';
+    ctx.fillStyle=s.p.txt;
+    const fs=n>8?44:52; ctx.font=`800 ${fs}px Prompt,sans-serif`;
+    ctx.fillText(s.p.name,Rw-34,0);
+    ctx.font=`${fs+4}px serif`; ctx.fillText(s.p.emoji,Rw-34-ctx.measureText(s.p.name).width-14,2);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+/* ===== ตารางของรางวัล ===== */
+function renderStock(){
+  const el=document.getElementById('stock'); el.innerHTML='';
+  PRIZES.forEach(p=>{
+    const unl=p.stock===null, out=!avail(p);
+    const d=document.createElement('div'); d.className='card'+(out?' out':'');
+    d.innerHTML=`<div class="ic" style="background:${p.ic}">${p.emoji}</div>
+      <div style="flex:1"><div class="nm">${p.name}</div>
+      ${unl?'':`<div class="bar"><i style="width:${left[p.id]/p.stock*100}%"></i></div>`}</div>
+      <div class="left">${out?'หมด':unl?'∞':left[p.id]}<small>${out?'ตัดออกแล้ว':unl?'ไม่จำกัด':'จาก '+p.stock+' ชิ้น'}</small></div>`;
+    el.appendChild(d);
+  });
+  document.getElementById('log').innerHTML=history.map((h,i)=>`<li>#${history.length-i} ${h}</li>`).join('')||'<li style="opacity:.6">ยังไม่มีการจับรางวัล</li>';
+}
+
+/* ===== เสียง ===== */
+let soundOn=true, ac;
+function beep(f,d=.06,v=.08){ if(!soundOn)return; try{ac=ac||new AudioContext();
+  const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=f; o.type='square';
+  g.gain.setValueAtTime(v,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+d);}catch(e){} }
+
+/* ===== หมุน ===== */
+const btn=document.getElementById('spin');
+function spin(){
+  if(spinning) return; spinning=true; btn.disabled=true;
+  const n=slices.length, a=360/n, win=Math.floor(Math.random()*n);
+  const jitter=(Math.random()*.7-.35)*a;           // ไม่ให้ตกกลางช่องเป๊ะ ๆ
+  const centre=(win+.5)*a+jitter;
+  const base=((-centre)%360+360)%360;
+  const from=rot, cur=((rot%360)+360)%360;
+  let delta=base-cur; if(delta<0)delta+=360;
+  const to=from+delta+360*(6+Math.floor(Math.random()*3));
+  const dur=6000, t0=performance.now(); let lastTick=-1;
+  (function frame(now){
+    const t=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-t,4);
+    rot=from+(to-from)*e; draw();
+    const tick=Math.floor(rot/a); if(tick!==lastTick){lastTick=tick;beep(900,.03,.05);}
+    if(t<1) requestAnimationFrame(frame); else finish(slices[win].p);
+  })(t0);
+}
+function finish(p){
+  if(left[p.id]!==null) left[p.id]--; save();
+  history.unshift(`${p.emoji} ${p.name}`);
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,.12),i*130));
+  document.getElementById('mEm').textContent=p.emoji;
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('modal').classList.add('show'); confetti();
+  renderStock();
+}
+document.getElementById('mOk').onclick=()=>{
+  document.getElementById('modal').classList.remove('show');
+  slices=buildSlices(); rot=((rot%360)+360)%360; draw();   // ตัดช่องที่หมดออก
+  spinning=false; btn.disabled=false;
+};
+btn.onclick=spin;
+addEventListener('keydown',e=>{ if(e.code==='Space'&&!spinning){e.preventDefault();spin();}
+  else if((e.code==='Space'||e.code==='Enter')&&document.getElementById('modal').classList.contains('show')){e.preventDefault();document.getElementById('mOk').click();}});
+document.getElementById('reset').onclick=()=>{
+  if(spinning||!confirm('รีเซ็ตของรางวัลกลับเป็นจำนวนเริ่มต้น?'))return;
+  left=Object.fromEntries(PRIZES.map(p=>[p.id,p.stock])); save(); history=[];
+  slices=buildSlices(); draw(); renderStock();
+};
+document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 เสียง':'🔇 ปิดเสียง';};
+
+/* ===== confetti ===== */
+const fx=document.getElementById('fx'), fc=fx.getContext('2d'); let parts=[];
+function confetti(){
+  fx.width=innerWidth; fx.height=innerHeight;
+  const cols=['#FFD400','#FF7A00','#1a1a1a','#fff','#FFB000'];
+  parts=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*22,vy:-Math.random()*20-4,
+    s:6+Math.random()*8,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  (function step(){
+    fc.clearRect(0,0,fx.width,fx.height);
+    parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fc.restore();});
+    parts=parts.filter(p=>p.y<fx.height+20);
+    if(parts.length) requestAnimationFrame(step); else fc.clearRect(0,0,fx.width,fx.height);
+  })();
+}
+
+slices=buildSlices(); draw(); renderStock();
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
