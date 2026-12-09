@@ -61,6 +61,16 @@ aside{width:min(92vw,24rem)}
 .box h3{font-size:1.4rem}
 .box h1{font-size:clamp(32px,6vw,60px);margin:6px 0 18px;line-height:1.1}
 .box button{font:800 1.4rem 'Prompt',sans-serif;background:var(--ink);color:var(--yellow);border:none;padding:10px 34px;min-height:48px;border-radius:14px;cursor:pointer}
+#pin{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:12}
+#pin.show{display:grid}
+#pin .box{padding:clamp(18px,4vmin,32px)}
+#pin input{font:700 1.6rem 'Prompt',sans-serif;text-align:center;width:100%;max-width:14rem;padding:8px;border:4px solid var(--ink);border-radius:12px;margin:10px 0 6px;letter-spacing:.3em}
+#pin .err{color:#b00020;font-weight:700;min-height:1.5em}
+#pin .row{display:flex;gap:10px;justify-content:center}
+#pin button{font:800 1.1rem 'Prompt',sans-serif;padding:10px 22px;min-height:46px;border-radius:12px;border:3px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--yellow)}
+#pin button.ghost{background:#fff;color:var(--ink)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @media (max-width:640px){
   main{gap:16px}
@@ -111,6 +121,12 @@ aside{width:min(92vw,24rem)}
   <div class="em" id="mEm"></div><h3>ยินดีด้วย! คุณได้รับ</h3>
   <h1 id="mName"></h1><button id="mOk">รับรางวัล</button>
 </div></div>
+<div id="pin"><div class="box">
+  <h3>🔒 ใส่รหัสเพื่อรีเซ็ต</h3>
+  <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+  <div class="err" id="pinErr"></div>
+  <div class="row"><button class="ghost" id="pinNo">ยกเลิก</button><button id="pinOk">ยืนยัน</button></div>
+</div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -120,6 +136,7 @@ const PRIZES = [
   {id:'grip',   name:'กริ๊บต็อค',     emoji:'📱', stock:null, slices:4, c1:'#FFD400', c2:'#FFE45C', txt:'#1a1a1a', ic:'#FFD400'},
   {id:'magnet', name:'Magnet รถมิกซ์', emoji:'🧲', stock:null, slices:4, c1:'#FF8A00', c2:'#FFA733', txt:'#1a1a1a', ic:'#FF8A00'},
 ];
+const RESET_PASSCODE='1234';   // <-- เปลี่ยนรหัสรีเซ็ตตรงนี้
 const KEY='mixcon-wheel-v1';
 let left = JSON.parse(localStorage.getItem(KEY)||'null') || Object.fromEntries(PRIZES.map(p=>[p.id,p.stock]));
 let history = [];
@@ -215,13 +232,23 @@ document.getElementById('mOk').onclick=()=>{
   spinning=false; btn.disabled=false;
 };
 btn.onclick=spin;
-addEventListener('keydown',e=>{ if(e.code==='Space'&&!spinning){e.preventDefault();spin();}
+addEventListener('keydown',e=>{ if(document.getElementById('pin').classList.contains('show'))return;
+  if(e.code==='Space'&&!spinning){e.preventDefault();spin();}
   else if((e.code==='Space'||e.code==='Enter')&&document.getElementById('modal').classList.contains('show')){e.preventDefault();document.getElementById('mOk').click();}});
-document.getElementById('reset').onclick=()=>{
-  if(spinning||!confirm('รีเซ็ตของรางวัลกลับเป็นจำนวนเริ่มต้น?'))return;
+function doReset(){
   left=Object.fromEntries(PRIZES.map(p=>[p.id,p.stock])); save(); history=[];
   slices=buildSlices(); draw(); renderStock();
-};
+}
+const pin=document.getElementById('pin'), pinIn=document.getElementById('pinIn'), pinErr=document.getElementById('pinErr');
+function closePin(){pin.classList.remove('show');pinIn.value='';pinErr.textContent='';}
+document.getElementById('reset').onclick=()=>{ if(spinning)return; pin.classList.add('show'); pinIn.focus(); };
+document.getElementById('pinNo').onclick=closePin;
+function submitPin(){
+  if(pinIn.value===RESET_PASSCODE){ closePin(); doReset(); }
+  else { pinErr.textContent='รหัสไม่ถูกต้อง'; pinIn.value=''; const b=pin.firstElementChild; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); pinIn.focus(); }
+}
+document.getElementById('pinOk').onclick=submitPin;
+pinIn.addEventListener('keydown',e=>{ if(e.key==='Enter')submitPin(); if(e.key==='Escape')closePin(); e.stopPropagation(); });
 document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 เสียง':'🔇 ปิดเสียง';};
 
 /* ===== confetti ===== */
