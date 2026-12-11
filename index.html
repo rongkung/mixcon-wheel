@@ -24,7 +24,7 @@ header{text-align:center;margin-bottom:8px}
 .brand span{color:#fff}
 header p{font-weight:700;margin-top:10px;font-size:clamp(15px,1.6vmin + 6px,30px)}
 main{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;width:100%;max-width:1700px;margin-top:6px}
-.wheel-wrap{position:relative;width:min(90vw,calc(100vh - 150px),1000px);width:min(90vw,calc(100dvh - 150px),1000px);aspect-ratio:1;container-type:inline-size;margin-top:4%}
+.wheel-wrap{position:relative;width:min(90vw,calc(100vh - 195px),1000px);width:min(90vw,calc(100dvh - 195px),1000px);aspect-ratio:1;container-type:inline-size;margin-top:clamp(16px,2.5vh,32px)}
 canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
 .pointer{position:absolute;left:50%;transform:translateX(-50%);z-index:3;
   top:-4.5%;width:8%;aspect-ratio:.9;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -52,7 +52,8 @@ aside{width:min(92vw,24rem)}
 #log li{padding:3px 0;border-bottom:1px dashed rgba(0,0,0,.25)}
 .tools{display:flex;gap:8px;margin-top:10px}
 .tools button{flex:1;font:600 .9rem 'Prompt',sans-serif;padding:10px 8px;min-height:44px;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer}
-.tools button:hover{background:var(--ink);color:var(--yellow)}
+.tools button:hover:not(:disabled){background:var(--ink);color:var(--yellow)}
+.tools button:disabled{opacity:.45;cursor:not-allowed}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:10}
 #modal.show{display:grid}
 .box{background:var(--yellow);border:6px solid var(--ink);border-radius:28px;padding:clamp(18px,4vmin,40px) clamp(20px,5vmin,56px);text-align:center;
@@ -69,6 +70,35 @@ aside{width:min(92vw,24rem)}
 #pin .row{display:flex;gap:10px;justify-content:center}
 #pin button{font:800 1.1rem 'Prompt',sans-serif;padding:10px 22px;min-height:46px;border-radius:12px;border:3px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--yellow)}
 #pin button.ghost{background:#fff;color:var(--ink)}
+#admin{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:12;padding:12px}
+#admin.show{display:grid}
+#admin .box{background:#fffdf4;border:5px solid var(--ink);border-radius:24px;padding:18px 20px;width:min(95vw,560px);max-height:90dvh;overflow-y:auto;text-align:left;box-shadow:0 10px 0 var(--orange)}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;border-bottom:2px dashed rgba(0,0,0,.2);padding-bottom:8px}
+.adm-head h3{font-size:1.25rem;margin:0}
+.adm-close{font:700 .95rem 'Prompt',sans-serif;background:var(--ink);color:var(--yellow);border:none;border-radius:10px;padding:7px 14px;cursor:pointer}
+.adm-sec{margin-bottom:14px}
+.adm-sec h4{font-size:.95rem;margin-bottom:8px;opacity:.8}
+.adm-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.adm-actions button,.adm-btn{font:600 .88rem 'Prompt',sans-serif;padding:9px 10px;min-height:42px;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink)}
+.adm-actions button:hover:not(:disabled),.adm-btn:hover:not(:disabled){background:var(--ink);color:var(--yellow)}
+.adm-actions button:disabled{opacity:.45;cursor:not-allowed}
+.adm-actions button.danger{border-color:#b00020;color:#b00020}
+.adm-actions button.danger:hover:not(:disabled){background:#b00020;color:#fff}
+.adm-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.adm-item .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.adm-item .name{font-weight:700;flex:1;min-width:120px;font-size:.95rem}
+.adm-ctrl{display:flex;align-items:center;gap:4px;font-size:.85rem;font-weight:600}
+.adm-ctrl button{font:700 .85rem 'Prompt',sans-serif;min-width:30px;height:30px;border:2px solid var(--ink);background:#fff;border-radius:8px;cursor:pointer;padding:0 6px}
+.adm-ctrl button:hover:not(:disabled){background:var(--ink);color:var(--yellow)}
+.adm-ctrl button.on{background:var(--yellow)}
+.adm-ctrl span{min-width:28px;text-align:center;font-weight:800}
+.adm-del{border-color:#b00020!important;color:#b00020}
+.adm-del:hover:not(:disabled){background:#b00020!important;color:#fff!important}
+.adm-add{display:grid;grid-template-columns:56px 1fr 78px 72px;gap:6px;align-items:center;background:var(--cream);border:2px dashed var(--ink);border-radius:12px;padding:10px}
+.adm-add input,.adm-add select{font:600 .88rem 'Prompt',sans-serif;padding:7px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;width:100%}
+.adm-add-row2{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px}
+.adm-msg{font-size:.85rem;font-weight:700;color:#0b6e28;min-height:1.2em;margin-top:4px}
+@media (max-width:480px){.adm-actions{grid-template-columns:1fr}.adm-add{grid-template-columns:52px 1fr}.adm-add input[type=number]{grid-column:auto}}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
@@ -112,7 +142,7 @@ aside{width:min(92vw,24rem)}
       <div id="stock"></div>
       <h2 style="font-size:17px;margin-top:6px">ผู้โชคดีล่าสุด</h2>
       <ul id="log"></ul>
-      <div class="tools"><button id="reset">รีเซ็ตของรางวัล</button><button id="sound">🔊 เสียง</button></div>
+      <div class="tools"><button id="sound">🔊 เสียง</button><button id="fs">⛶ เต็มจอ</button><button id="adminBtn">⚙️ จัดการ</button></div>
     </div>
   </aside>
 </main>
@@ -122,30 +152,82 @@ aside{width:min(92vw,24rem)}
   <h1 id="mName"></h1><button id="mOk">รับรางวัล</button>
 </div></div>
 <div id="pin"><div class="box">
-  <h3>🔒 ใส่รหัสเพื่อรีเซ็ต</h3>
+  <h3 id="pinTitle">🔒 ใส่รหัสผู้ดูแล</h3>
   <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
   <div class="err" id="pinErr"></div>
   <div class="row"><button class="ghost" id="pinNo">ยกเลิก</button><button id="pinOk">ยืนยัน</button></div>
+</div></div>
+<div id="admin"><div class="box">
+  <div class="adm-head"><h3>⚙️ เมนูผู้ดูแล</h3><button class="adm-close" id="admClose">ปิด</button></div>
+  <div class="adm-sec">
+    <h4>การจัดการด่วน</h4>
+    <div class="adm-actions">
+      <button id="undo">↩️ ย้อนกลับ 1 ครั้ง</button>
+      <button id="exportCsv">📥 Export CSV</button>
+      <button id="resetStock">🔄 รีเซ็ตเฉพาะสต็อก</button>
+      <button class="danger" id="resetAll">🗑️ ล้างทั้งหมด (สต็อก+ประวัติ)</button>
+    </div>
+    <div class="adm-msg" id="admMsg"></div>
+  </div>
+  <div class="adm-sec">
+    <h4>ของรางวัล & สต็อก (ปรับได้ทันที)</h4>
+    <div id="admPrizes"></div>
+    <div class="adm-add">
+      <input id="addEm" type="text" value="🎁" maxlength="4" title="อีโมจิ">
+      <input id="addNm" type="text" placeholder="ชื่อของรางวัลใหม่" maxlength="24">
+      <input id="addSt" type="number" min="1" placeholder="ไม่จำกัด" title="จำนวน (เว้นว่าง = ไม่จำกัด)">
+      <input id="addSl" type="number" min="1" max="12" value="2" title="จำนวนช่องบนวงล้อ">
+      <div class="adm-add-row2">
+        <select id="addCol" style="flex:1">
+          <option value="0">สีเหลือง (มิกซ์คอน)</option>
+          <option value="1">สีส้ม</option>
+          <option value="2">สีดำ (พรีเมียม)</option>
+          <option value="3">สีขาว</option>
+          <option value="4">สีเขียว</option>
+          <option value="5">สีฟ้า</option>
+        </select>
+        <button class="adm-btn" id="addBtn">+ เพิ่มของรางวัล</button>
+      </div>
+    </div>
+  </div>
 </div></div>
 <canvas id="fx"></canvas>
 
 <script>
 /* ===== ตั้งค่าของรางวัล (stock: null = ไม่จำกัด, slices = จำนวนช่องบนวงล้อ) ===== */
-const PRIZES = [
-  {id:'car',    name:'โมเดลรถมิกซ์', emoji:'🚚', stock:15,   slices:4, c1:'#1a1a1a', c2:'#3a3a3a', txt:'#FFD400', ic:'#1a1a1a'},
+const DEFAULT_PRIZES = [
+  {id:'car',    name:'โมเดลรถมิกซ์', emoji:'🚚', stock:20,   slices:4, c1:'#1a1a1a', c2:'#3a3a3a', txt:'#FFD400', ic:'#1a1a1a'},
   {id:'grip',   name:'กริ๊บต็อค',     emoji:'📱', stock:null, slices:4, c1:'#FFD400', c2:'#FFE45C', txt:'#1a1a1a', ic:'#FFD400'},
   {id:'magnet', name:'Magnet รถมิกซ์', emoji:'🧲', stock:null, slices:4, c1:'#FF8A00', c2:'#FFA733', txt:'#1a1a1a', ic:'#FF8A00'},
 ];
-const RESET_PASSCODE='2533';   // <-- เปลี่ยนรหัสรีเซ็ตตรงนี้
+const COLOR_PRESETS = [
+  {c1:'#FFD400',c2:'#FFE45C',txt:'#1a1a1a',ic:'#FFD400'},
+  {c1:'#FF8A00',c2:'#FFA733',txt:'#1a1a1a',ic:'#FF8A00'},
+  {c1:'#1a1a1a',c2:'#3a3a3a',txt:'#FFD400',ic:'#1a1a1a'},
+  {c1:'#FFFFFF',c2:'#EFEFEF',txt:'#1a1a1a',ic:'#FFFFFF'},
+  {c1:'#16A34A',c2:'#22C55E',txt:'#FFFFFF',ic:'#16A34A'},
+  {c1:'#0284C7',c2:'#38BDF8',txt:'#FFFFFF',ic:'#0284C7'},
+];
+const RESET_PASSCODE='2533';   // <-- เปลี่ยนรหัสผู้ดูแลตรงนี้
+const PRIZES_KEY='mixcon-wheel-prizes-v1';
 const KEY='mixcon-wheel-v1';
-let left = JSON.parse(localStorage.getItem(KEY)||'null') || Object.fromEntries(PRIZES.map(p=>[p.id,p.stock]));
-let history = [];
-const save=()=>localStorage.setItem(KEY,JSON.stringify(left));
+const HIST_KEY='mixcon-wheel-history-v1';
+let prizes = JSON.parse(localStorage.getItem(PRIZES_KEY)||'null') || DEFAULT_PRIZES.map(p=>({...p}));
+let left = JSON.parse(localStorage.getItem(KEY)||'null') || Object.fromEntries(prizes.map(p=>[p.id,p.stock]));
+prizes.forEach(p=>{ if(!(p.id in left)) left[p.id]=p.stock; });
+let history = JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
+const save=()=>{
+  localStorage.setItem(PRIZES_KEY,JSON.stringify(prizes));
+  localStorage.setItem(KEY,JSON.stringify(left));
+  localStorage.setItem(HIST_KEY,JSON.stringify(history));
+};
 const avail=p=>left[p.id]===null||left[p.id]>0;
 
 /* สร้างช่องวงล้อ: สลับประเภทให้กระจายสวยงาม ตัดอันที่หมดออก */
 function buildSlices(){
-  const act=PRIZES.filter(avail), max=Math.max(...act.map(p=>p.slices)), out=[];
+  const act=prizes.filter(avail);
+  if(!act.length) return [];
+  const max=Math.max(...act.map(p=>p.slices)), out=[];
   for(let r=0;r<max;r++) act.forEach(p=>{ if(r<p.slices) out.push({p,shade:r%2}); });
   return out;
 }
@@ -153,24 +235,32 @@ let slices=buildSlices(), rot=0, spinning=false;
 
 const cv=document.getElementById('wheel'), ctx=cv.getContext('2d');
 function draw(){
-  const S=cv.width, R=S/2, n=slices.length, a=2*Math.PI/n;
+  const S=cv.width, R=S/2, n=slices.length, a=n?2*Math.PI/n:0;
   ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
   // ขอบวงล้อ + หลอดไฟ
   ctx.beginPath(); ctx.arc(0,0,R-4,0,7); ctx.fillStyle='#1a1a1a'; ctx.fill();
   const bulbs=24; for(let i=0;i<bulbs;i++){const t=i/bulbs*2*Math.PI;
     ctx.beginPath(); ctx.arc(Math.cos(t)*(R-28),Math.sin(t)*(R-28),9,0,7);
     ctx.fillStyle=i%2?'#FFD400':'#fff'; ctx.fill();}
-  ctx.rotate(rot*Math.PI/180 - Math.PI/2);
   const Rw=R-54;
+  if(!n){
+    ctx.beginPath(); ctx.arc(0,0,Rw,0,7); ctx.fillStyle='#2a2a2a'; ctx.fill();
+    ctx.fillStyle='#FFD400'; ctx.font='800 48px Prompt,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('ของรางวัลหมดแล้ว',0,-Rw*.42);
+    ctx.restore(); return;
+  }
+  ctx.rotate(rot*Math.PI/180 - Math.PI/2);
   slices.forEach((s,i)=>{
     ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,Rw,i*a,(i+1)*a); ctx.closePath();
     ctx.fillStyle=s.shade?s.p.c2:s.p.c1; ctx.fill();
     ctx.lineWidth=4; ctx.strokeStyle='#1a1a1a'; ctx.stroke();
     ctx.save(); ctx.rotate((i+.5)*a); ctx.textAlign='right'; ctx.textBaseline='middle';
     ctx.fillStyle=s.p.txt;
-    const fs=n>8?44:52; ctx.font=`800 ${fs}px Prompt,sans-serif`;
-    ctx.fillText(s.p.name,Rw-34,0);
-    ctx.font=`${fs+4}px serif`; ctx.fillText(s.p.emoji,Rw-34-ctx.measureText(s.p.name).width-14,2);
+    let fs=n>8?42:50; ctx.font=`800 ${fs}px Prompt,sans-serif`;
+    const maxW=Rw*.60;
+    while(fs>24 && ctx.measureText(s.p.name).width+fs+18>maxW){ fs-=2; ctx.font=`800 ${fs}px Prompt,sans-serif`; }
+    ctx.fillText(s.p.name,Rw-38,0);
+    ctx.font=`${fs+4}px serif`; ctx.fillText(s.p.emoji,Rw-38-ctx.measureText(s.p.name).width-12,2);
     ctx.restore();
   });
   ctx.restore();
@@ -179,16 +269,24 @@ function draw(){
 /* ===== ตารางของรางวัล ===== */
 function renderStock(){
   const el=document.getElementById('stock'); el.innerHTML='';
-  PRIZES.forEach(p=>{
-    const unl=p.stock===null, out=!avail(p);
+  prizes.forEach(p=>{
+    const cur=left[p.id], unl=cur===null, out=!avail(p);
+    const maxSt=p.stock||cur||1;
     const d=document.createElement('div'); d.className='card'+(out?' out':'');
     d.innerHTML=`<div class="ic" style="background:${p.ic}">${p.emoji}</div>
       <div style="flex:1"><div class="nm">${p.name}</div>
-      ${unl?'':`<div class="bar"><i style="width:${left[p.id]/p.stock*100}%"></i></div>`}</div>
-      <div class="left">${out?'หมด':unl?'∞':left[p.id]}<small>${out?'ตัดออกแล้ว':unl?'ไม่จำกัด':'จาก '+p.stock+' ชิ้น'}</small></div>`;
+      ${unl?'':`<div class="bar"><i style="width:${Math.min(100,cur/maxSt*100)}%"></i></div>`}</div>
+      <div class="left">${out?'หมด':unl?'∞':cur}<small>${out?'ตัดออกแล้ว':unl?'ไม่จำกัด':'จาก '+maxSt+' ชิ้น'}</small></div>`;
     el.appendChild(d);
   });
-  document.getElementById('log').innerHTML=history.map((h,i)=>`<li>#${history.length-i} ${h}</li>`).join('')||'<li style="opacity:.6">ยังไม่มีการจับรางวัล</li>';
+  document.getElementById('log').innerHTML=history.map((h,i)=>{
+    const txt=typeof h==='string'?h:h.text;
+    return `<li>#${history.length-i} ${txt}</li>`;
+  }).join('')||'<li style="opacity:.6">ยังไม่มีการจับรางวัล</li>';
+  document.getElementById('undo').disabled=history.length===0;
+  document.getElementById('exportCsv').disabled=history.length===0;
+  if(!spinning){ btn.disabled=!slices.length; btn.innerHTML=slices.length?'หมุน<br>เลย!':'หมด<br>แล้ว'; }
+  if(admin.classList.contains('show')) renderAdmin();
 }
 
 /* ===== เสียง ===== */
@@ -201,7 +299,7 @@ function beep(f,d=.06,v=.08){ if(!soundOn)return; try{ac=ac||new AudioContext();
 /* ===== หมุน ===== */
 const btn=document.getElementById('spin');
 function spin(){
-  if(spinning) return; spinning=true; btn.disabled=true;
+  if(spinning||!slices.length) return; spinning=true; btn.disabled=true;
   const n=slices.length, a=360/n, win=Math.floor(Math.random()*n);
   const jitter=(Math.random()*.7-.35)*a;           // ไม่ให้ตกกลางช่องเป๊ะ ๆ
   const centre=(win+.5)*a+jitter;
@@ -218,8 +316,9 @@ function spin(){
   })(t0);
 }
 function finish(p){
-  if(left[p.id]!==null) left[p.id]--; save();
-  history.unshift(`${p.emoji} ${p.name}`);
+  if(left[p.id]!==null) left[p.id]--;
+  history.unshift({id:p.id,text:`${p.emoji} ${p.name}`,ts:new Date().toLocaleTimeString('th-TH',{hour12:false})});
+  save();
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,.12),i*130));
   document.getElementById('mEm').textContent=p.emoji;
   document.getElementById('mName').textContent=p.name;
@@ -227,33 +326,123 @@ function finish(p){
   renderStock();
 }
 document.getElementById('mOk').onclick=()=>{
+  clearConfetti();
   document.getElementById('modal').classList.remove('show');
   slices=buildSlices(); rot=((rot%360)+360)%360; draw();   // ตัดช่องที่หมดออก
-  spinning=false; btn.disabled=false;
+  spinning=false; renderStock();
 };
 btn.onclick=spin;
-addEventListener('keydown',e=>{ if(document.getElementById('pin').classList.contains('show'))return;
+const pin=document.getElementById('pin'), pinIn=document.getElementById('pinIn'), pinErr=document.getElementById('pinErr'), admin=document.getElementById('admin'), admMsg=document.getElementById('admMsg');
+addEventListener('keydown',e=>{ if(pin.classList.contains('show')||admin.classList.contains('show'))return;
   if(e.code==='Space'&&!spinning){e.preventDefault();spin();}
   else if((e.code==='Space'||e.code==='Enter')&&document.getElementById('modal').classList.contains('show')){e.preventDefault();document.getElementById('mOk').click();}});
-function doReset(){
-  left=Object.fromEntries(PRIZES.map(p=>[p.id,p.stock])); save(); history=[];
-  slices=buildSlices(); draw(); renderStock();
+
+function admNote(msg){ admMsg.textContent=msg; clearTimeout(admNote.t); admNote.t=setTimeout(()=>admMsg.textContent='',2500); }
+function syncWheel(){ save(); slices=buildSlices(); rot=((rot%360)+360)%360; draw(); renderStock(); }
+function doResetStock(){
+  clearConfetti();
+  left=Object.fromEntries(prizes.map(p=>[p.id,p.stock]));
+  syncWheel(); admNote('รีเซ็ตสต็อกของรางวัลแล้ว (เก็บประวัติเดิมไว้)');
 }
-const pin=document.getElementById('pin'), pinIn=document.getElementById('pinIn'), pinErr=document.getElementById('pinErr');
-function closePin(){pin.classList.remove('show');pinIn.value='';pinErr.textContent='';}
-document.getElementById('reset').onclick=()=>{ if(spinning)return; pin.classList.add('show'); pinIn.focus(); };
+function doResetAll(){
+  clearConfetti();
+  prizes=DEFAULT_PRIZES.map(p=>({...p}));
+  left=Object.fromEntries(prizes.map(p=>[p.id,p.stock]));
+  history=[];
+  syncWheel(); admNote('ล้างสต็อกและประวัติทั้งหมดแล้ว');
+}
+function doUndo(){
+  clearConfetti();
+  if(!history.length) return;
+  const last=history.shift();
+  const id=typeof last==='string'?(prizes.find(p=>last.includes(p.name))||{}).id:last.id;
+  if(id&&left[id]!==null&&left[id]!==undefined) left[id]++;
+  syncWheel(); admNote('ย้อนกลับ 1 ครั้งแล้ว');
+}
+function renderAdmin(){
+  const wrap=document.getElementById('admPrizes'); wrap.innerHTML='';
+  prizes.forEach((p,idx)=>{
+    const cur=left[p.id], unl=cur===null;
+    const row=document.createElement('div'); row.className='adm-item';
+    row.innerHTML=`<span class="dot" style="background:${p.c1}"></span>
+      <span class="name">${p.emoji} ${p.name}</span>
+      <div class="adm-ctrl">สต็อก:
+        <button data-a="st-" ${unl||cur<=0?'disabled':''}>-</button>
+        <span>${unl?'∞':cur}</span>
+        <button data-a="st+">+</button>
+        <button data-a="unl" class="${unl?'on':''}" title="สลับไม่จำกัด">∞</button>
+      </div>
+      <div class="adm-ctrl">ช่อง:
+        <button data-a="sl-" ${p.slices<=1?'disabled':''}>-</button>
+        <span>${p.slices}</span>
+        <button data-a="sl+" ${p.slices>=12?'disabled':''}>+</button>
+      </div>
+      <div class="adm-ctrl"><button class="adm-del" data-a="del" ${prizes.length<=1?'disabled':''} title="ลบรายการ">🗑️</button></div>`;
+    row.onclick=e=>{
+      const a=e.target.dataset.a; if(!a) return;
+      if(a==='st-'){ left[p.id]=Math.max(0,cur-1); }
+      else if(a==='st+'){ left[p.id]=unl?1:cur+1; if(p.stock===null||left[p.id]>p.stock) p.stock=left[p.id]; }
+      else if(a==='unl'){ left[p.id]=unl?(p.stock||10):null; if(!unl) p.stock=null; }
+      else if(a==='sl-'){ p.slices=Math.max(1,p.slices-1); }
+      else if(a==='sl+'){ p.slices=Math.min(12,p.slices+1); }
+      else if(a==='del'&&prizes.length>1){ prizes.splice(idx,1); delete left[p.id]; }
+      syncWheel();
+    };
+    wrap.appendChild(row);
+  });
+}
+
+function openPin(){ if(spinning)return; pin.classList.add('show'); pinIn.focus(); }
+function closePin(){ pin.classList.remove('show'); pinIn.value=''; pinErr.textContent=''; }
+document.getElementById('adminBtn').onclick=openPin;
 document.getElementById('pinNo').onclick=closePin;
 function submitPin(){
-  if(pinIn.value===RESET_PASSCODE){ closePin(); doReset(); }
+  if(pinIn.value===RESET_PASSCODE){ closePin(); admin.classList.add('show'); renderAdmin(); }
   else { pinErr.textContent='รหัสไม่ถูกต้อง'; pinIn.value=''; const b=pin.firstElementChild; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); pinIn.focus(); }
 }
 document.getElementById('pinOk').onclick=submitPin;
 pinIn.addEventListener('keydown',e=>{ if(e.key==='Enter')submitPin(); if(e.key==='Escape')closePin(); e.stopPropagation(); });
+document.getElementById('admClose').onclick=()=>admin.classList.remove('show');
+document.getElementById('undo').onclick=doUndo;
+document.getElementById('resetStock').onclick=doResetStock;
+document.getElementById('resetAll').onclick=doResetAll;
+document.getElementById('exportCsv').onclick=()=>{
+  if(!history.length) return;
+  const rows=history.map((h,i)=>{
+    const txt=(typeof h==='string'?h:h.text).replace(/"/g,'""');
+    const ts=typeof h==='string'?'':(h.ts||'');
+    return `${history.length-i},"${txt}","${ts}"`;
+  });
+  const blob=new Blob(['\uFEFFลำดับ,รางวัล,เวลา\n'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mixcon-wheel-history.csv'; a.click();
+  URL.revokeObjectURL(a.href); admNote('ดาวน์โหลดไฟล์ CSV แล้ว');
+};
+document.getElementById('addBtn').onclick=()=>{
+  const em=(document.getElementById('addEm').value||'🎁').trim();
+  const nm=document.getElementById('addNm').value.trim();
+  if(!nm){ admNote('กรุณาใส่ชื่อของรางวัล'); return; }
+  const stRaw=document.getElementById('addSt').value.trim();
+  const st=stRaw===''?null:Math.max(1,parseInt(stRaw,10)||1);
+  const sl=Math.min(12,Math.max(1,parseInt(document.getElementById('addSl').value,10)||2));
+  const col=COLOR_PRESETS[parseInt(document.getElementById('addCol').value,10)||0];
+  const id='p'+Date.now().toString(36);
+  prizes.push({id,name:nm,emoji:em,stock:st,slices:sl,...col});
+  left[id]=st;
+  document.getElementById('addNm').value='';
+  document.getElementById('addSt').value='';
+  syncWheel(); admNote(`เพิ่ม "${nm}" แล้ว`);
+};
+document.getElementById('fs').onclick=e=>{
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen?.(); e.target.textContent='⛶ ออกเต็มจอ'; }
+  else { document.exitFullscreen?.(); e.target.textContent='⛶ เต็มจอ'; }
+};
 document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 เสียง':'🔇 ปิดเสียง';};
 
 /* ===== confetti ===== */
-const fx=document.getElementById('fx'), fc=fx.getContext('2d'); let parts=[];
+const fx=document.getElementById('fx'), fc=fx.getContext('2d'); let parts=[], fxRaf=0;
+function clearConfetti(){ cancelAnimationFrame(fxRaf); parts=[]; fc.clearRect(0,0,fx.width,fx.height); }
 function confetti(){
+  clearConfetti();
   fx.width=innerWidth; fx.height=innerHeight;
   const cols=['#FFD400','#FF7A00','#1a1a1a','#fff','#FFB000'];
   parts=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*22,vy:-Math.random()*20-4,
@@ -263,7 +452,7 @@ function confetti(){
     parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
       fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fc.restore();});
     parts=parts.filter(p=>p.y<fx.height+20);
-    if(parts.length) requestAnimationFrame(step); else fc.clearRect(0,0,fx.width,fx.height);
+    if(parts.length) fxRaf=requestAnimationFrame(step); else fc.clearRect(0,0,fx.width,fx.height);
   })();
 }
 
